@@ -10,7 +10,7 @@ A DSH Desktop plugin. When you click "New session", it creates a timestamp-named
 
 ![Interface](docs/preview.png)
 
-<sub>Session titles are redacted; the chat area is replaced with a skeleton screen.</sub>
+<sub>Session titles and conversation content are redacted.</sub>
 
 ## The problem
 
