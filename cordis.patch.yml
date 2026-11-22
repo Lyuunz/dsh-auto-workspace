@@ -1,0 +1,8 @@
+# dsh-auto-workspace 组合包层
+#
+# 把「自动时间工作区」插件挂进 profile。
+# 根树是空列表，新行必须由 insert 追加（与 dsh-memory-plugin 同样的写法）。
+# name 用包名：包被装进 profile 的 node_modules，loader 的解析基准是 profile 目录。
+- insert:
+    - id: auto-workspace
+      name: 'dsh-auto-workspace'

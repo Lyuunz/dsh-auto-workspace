@@ -1,0 +1,62 @@
+{
+  "name": "dsh-auto-workspace",
+  "version": "1.0.0",
+  "description": "DSH 桌面端插件：为每个新会话自动预留一个以时间命名的独立工作区文件夹，并把侧栏改成「近期 / 快速会话 / 工作区」三段式",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "deepseek-harness-plugin",
+    "dsh",
+    "dsh-plugin",
+    "dsh-plugins",
+    "dsh-bundle",
+    "workspace",
+    "sidebar",
+    "auto-workspace"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lyuunz/dsh-auto-workspace.git"
+  },
+  "homepage": "https://github.com/Lyuunz/dsh-auto-workspace#readme",
+  "bugs": {
+    "url": "https://github.com/Lyuunz/dsh-auto-workspace/issues"
+  },
+  "author": "Lyuunz",
+  "publishConfig": {
+    "access": "public"
+  }
+}

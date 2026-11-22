@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Auto time workspace",
+    "description": "Reserve a timestamp-named folder as the workspace of every new session, and split the sidebar into Recent, Quick sessions and Workspaces."
+  }
+}
