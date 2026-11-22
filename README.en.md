@@ -1,6 +1,6 @@
 # dsh-auto-workspace
 
-> A bundle plugin for **DSH (DeepSeek Harness) Desktop**: every new session automatically gets its own timestamp-named workspace folder, and the sidebar is reorganized into **Recent / Pinned / Quick sessions / Workspaces**.
+> A bundle plugin for **DSH (DeepSeek Harness) Desktop**: every new session automatically gets its own timestamp-named workspace folder, and the sidebar is organized into **Recent / Pinned / Quick sessions / Workspaces**.
 
 A new session deserves its own folder. Otherwise every throwaway conversation shares one `cwd`, files overwrite each other, and nothing can be found later. This plugin automates it: click "New session" and you get a workspace like `2026-11-23_02-19-56` — created on disk, registered, ready to type into, with no folder picking.
 
