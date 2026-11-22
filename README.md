@@ -57,19 +57,22 @@ DSH 里「新会话」的 `cwd` 是固定的。所有零散对话都落在同一
 
 ## 安装
 
-一条命令：
+**不需要 Git，也不需要 npm 账号。** 复制这一条到 PowerShell：
 
 ```powershell
-dsh plugin --profile desktop add github:Lyuunz/dsh-auto-workspace
+dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.0.0/dsh-auto-workspace-1.0.0.tgz
 ```
 
-> **前提**：机器上装了 [Git](https://git-scm.com/download/win)。从 GitHub 安装时 pnpm 要调用 `git`，没有会报 `ERR_PNPM_GIT_RESOLVE_FAILED`。
+装完**完全退出并重启 DSH**，插件页的「已安装」里就能看到它。
 
-`dsh` 在 DSH 安装目录的 `resources\runtime\cli\bin\` 下（没在 PATH 里就用完整路径）。桌面版用 `--profile desktop`，Web 版用 `--profile web`。
-
-装完**完全退出并重启 DSH**。
-
-也可以从 DSH 的插件页搜索安装（发布到 npm 后）。
+> - `dsh` 在 DSH 安装目录的 `resources\runtime\cli\bin\` 下；没在 PATH 里就用完整路径。
+> - 桌面版用 `--profile desktop`，Web 版用 `--profile web`。
+> - 这个命令会同时把插件登记进 `dsh.profile.bundles`，不用再改配置。
+>
+> 如果你机器上装了 Git，也可以直接用仓库地址：
+> ```powershell
+> dsh plugin --profile desktop add github:Lyuunz/dsh-auto-workspace
+> ```
 
 ## 卸载
 

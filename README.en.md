@@ -57,19 +57,22 @@ It also reorganizes the sidebar into four sections, so "what am I working on" an
 
 ## Install
 
-One command:
+**No Git, no npm account needed.** Paste this into PowerShell:
 
 ```powershell
-dsh plugin --profile desktop add github:Lyuunz/dsh-auto-workspace
+dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.0.0/dsh-auto-workspace-1.0.0.tgz
 ```
 
-> **Requires [Git](https://git-scm.com/download/win)** on `PATH` — pnpm calls `git` when installing from GitHub, otherwise you get `ERR_PNPM_GIT_RESOLVE_FAILED`.
+Then **fully quit and restart DSH** — the plugin shows up under "Installed" in the plugin page.
 
-`dsh` lives under the DSH install directory at `resources\runtime\cli\bin\`. Use `--profile desktop` for the desktop app, `--profile web` for the web build.
-
-Then **fully quit and restart DSH**.
-
-You can also install it from the DSH plugin page once it is published to npm.
+> - `dsh` lives under the DSH install directory at `resources\runtime\cli\bin\`; use the full path if it is not on `PATH`.
+> - Use `--profile desktop` for the desktop app, `--profile web` for the web build.
+> - The command also registers the plugin in `dsh.profile.bundles` — no manual config.
+>
+> If you do have Git installed, you can install straight from the repository instead:
+> ```powershell
+> dsh plugin --profile desktop add github:Lyuunz/dsh-auto-workspace
+> ```
 
 ## Uninstall
 
