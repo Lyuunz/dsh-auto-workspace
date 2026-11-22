@@ -8,7 +8,7 @@ A new session deserves its own folder. Otherwise every throwaway conversation sh
 
 ![Sidebar](docs/preview.png)
 
-<sub>Session and workspace names in the screenshot are sample data.</sub>
+<sub>Session titles are redacted in the screenshot.</sub>
 
 The sidebar has four sections. **A section is just a view — it never moves your sessions.** The same session can appear both under "Recent" and in the group it belongs to.
 
