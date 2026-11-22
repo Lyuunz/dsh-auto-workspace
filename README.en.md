@@ -1,58 +1,75 @@
 # dsh-auto-workspace
 
-> A bundle plugin for **DSH (DeepSeek Harness) Desktop**: every new session automatically gets its own timestamp-named workspace folder, and the sidebar is organized into **Recent / Pinned / Quick sessions / Workspaces**.
+![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.2.2--rc.5-4D6BFE?labelColor=1b1b1c)
+![License](https://img.shields.io/badge/license-MIT-3fb950?labelColor=1b1b1c)
+English | [中文](README.md)
 
-A new session deserves its own folder. Otherwise every throwaway conversation shares one `cwd`, files overwrite each other, and nothing can be found later. This plugin automates it: click "New session" and you get a workspace like `2026-11-23_02-19-56` — created on disk, registered, ready to type into, with no folder picking.
+**A folder of its own for every new session.**
 
-## Layout
+A DSH Desktop plugin. When you click "New session", it creates a timestamp-named directory, registers it as a workspace, and starts the session inside it. The sidebar is reorganized into Recent / Pinned / Quick sessions / Workspaces.
 
-![Sidebar](docs/preview.png)
+![Interface](docs/preview.png)
 
-<sub>Session titles are redacted in the screenshot.</sub>
+<sub>Session titles are redacted; the chat area is replaced with a skeleton screen.</sub>
 
-The sidebar has four sections. **A section is just a view — it never moves your sessions.** The same session can appear both under "Recent" and in the group it belongs to.
+## The problem
 
-| Section | What is in it | When it appears |
+In DSH, "New session" uses a fixed `cwd`. Every scratch conversation lands in the same directory:
+
+- Scripts, notes, and config edits all pile up in one place
+- Finding the files a particular conversation produced means guessing by date
+- Creating a folder, adding it as a workspace, and picking it every time is enough friction that most people stop doing it
+
+The result: **sessions accumulate, but what each one produced is lost.**
+
+## What it does
+
+The moment you click "New session":
+
+1. It creates `<DSH data dir>\workspaces\2026-11-23_02-19-56`
+2. It registers that directory as a workspace and points the session's `cwd` at it
+3. The Hero shows the path immediately — **you can start typing right away**
+
+No folder picking, no sacrificial first message.
+
+It also reorganizes the sidebar into four sections, so "what am I working on" and "where is that project" each have a place:
+
+| Section | Contents | When it appears |
 |---|---|---|
-| **Recent** | The 5 most recently used sessions ∪ every session that is "in progress" (waiting for approval, running, or finished but unread). In-progress rows are never hidden behind "Show more" | Always |
-| **Pinned** | Sessions you pinned, marked with a pin icon | Only when something is pinned — otherwise the whole section disappears |
-| **Quick sessions** | Sessions started via "New session" — their working directory is an auto-generated timestamp folder, so they get their own flat, newest-first group | Once you have any |
-| **Workspaces** | Real folders you added, grouped by folder, with their sessions underneath | Once you have any |
-| Footer icons | 🔍 search　＋ add workspace　📦 show archived (badge = archived count) | Always |
+| **Recent** | The 5 most recent sessions ∪ everything in progress (waiting for approval, running, finished but unread) | Always |
+| **Pinned** | Sessions you pinned | Only when something is pinned |
+| **Quick sessions** | Sessions started via "New session" (their `cwd` is a timestamp directory), flat and newest-first | Once you have any |
+| **Workspaces** | Real folders you added, grouped by folder | Once you have any |
 
-The number in parentheses is that section's session count. "Recent" and "Quick sessions" both have a "Show more" row: click once to expand everything, click again to collapse.
+> A section is only a view — it never moves your sessions. The same session can appear under "Recent" and still stay in its original group.
 
 ## Features
 
-| Feature | Description |
-|---|---|
-| **Automatic time workspace** | "New session" reserves `<DSH home>\workspaces\<YYYY-MM-DD_HH-mm-ss>` as the session `cwd`, creates and registers it immediately, and shows it on the Hero right away |
-| **Four-section sidebar** | Recent (5 of 10 candidates ∪ all in-progress, rest under "Show more"), Pinned (independent section, hidden when empty), Quick sessions (timestamp folders), Workspaces (your real folders) |
-| **Search** | Icon button in the footer; expands into a full-width search box (180 ms, same as official). Matches titles/paths instantly plus full-text search. ESC or clicking outside collapses it |
-| **Session menu** | Pin / open workspace / rename / fork / copy session ID / archive — same as official |
-| **Double-click to rename** | Same as official: double-click a session title for inline rename |
-| **Open workspace** | Reveals the session/workspace folder in the system file manager |
-| **Survives restart** | Restarting DSH inside a blank new session reopens that session; a one-shot self-heal re-attaches workspace members that were dropped by an index race |
-
-## Requirements
-
-- **DSH Desktop** `0.2.2-rc.5` (alignment baseline; earlier 0.2.1 builds are untested)
-- **Windows** (`dsh-desktop` currently ships a win-x64 build)
-- **Git** on `PATH` — required by pnpm when installing from GitHub
+- **Automatic timestamped workspace** — created and registered on session creation, Hero is immediately usable
+- **Four-section sidebar** — Recent / Pinned / Quick sessions / Workspaces, each collapsible with "Show more"
+- **Pinning** — a dedicated section plus an inline pin marker; disappears entirely when empty
+- **Search** — the magnifier in the footer expands into a full-width search box; matches titles, paths and full text
+- **Session menu** — pin / open workspace / rename / fork / copy session ID / archive
+- **Double-click to rename** — inline rename on the session title, same as official
+- **Open workspace** — reveals the directory in the system file manager
+- **Survives restarts** — restarting inside a blank session brings it back; a one-shot self-heal re-attaches members dropped by an index race
+- **Archive handling** — archived sessions are hidden by default, toggleable in the footer, and clicking one warns instead of opening it
 
 ## Install
+
+One command:
 
 ```powershell
 dsh plugin --profile desktop add github:Lyuunz/dsh-auto-workspace
 ```
 
-`dsh` lives under the DSH install directory at `resources\runtime\cli\bin\`. The command adds the package to the profile **and** registers it in `dsh.profile.bundles` automatically (this package declares `dsh.bundle.patch`).
+> **Requires [Git](https://git-scm.com/download/win)** on `PATH` — pnpm calls `git` when installing from GitHub, otherwise you get `ERR_PNPM_GIT_RESOLVE_FAILED`.
 
-Pick the profile you actually use: **`desktop` for the desktop app, `web` for the web build**.
+`dsh` lives under the DSH install directory at `resources\runtime\cli\bin\`. Use `--profile desktop` for the desktop app, `--profile web` for the web build.
 
 Then **fully quit and restart DSH**.
 
-Alternative methods (plugin page, offline script, fully manual) are documented in the [Chinese README](README.md#安装).
+You can also install it from the DSH plugin page once it is published to npm.
 
 ## Uninstall
 
@@ -60,29 +77,33 @@ Alternative methods (plugin page, offline script, fully manual) are documented i
 dsh plugin --profile desktop remove dsh-auto-workspace
 ```
 
-Or disable/uninstall it from the plugin page. Then restart DSH — the official sidebar comes back immediately, since this plugin *shadows* the official sidebar browser rather than modifying it.
+Or disable/uninstall it from the plugin page. The official sidebar returns immediately — this plugin *shadows* the official sidebar browser, it does not modify it.
 
-## Known trade-offs
+## Usage
 
-- "Automatic workspace" is decided by **path prefix** (`<DSH home>\workspaces\`). If you manually add a workspace inside that directory, it will be counted as a quick session.
+| I want to… | How |
+|---|---|
+| Start an isolated workspace | Click "New session" — the timestamp folder is created for you |
+| Bookmark a session | "···" on a session row → Pin |
+| Find a session's files | "···" → Open workspace |
+| Search history | 🔍 in the footer |
+| See archived sessions | 📦 in the footer |
+| Rename | Double-click the session title |
+
+## Trade-offs
+
+- "Automatic workspace" is decided by **path prefix** (`<DSH data dir>\workspaces\`). A workspace you add into that directory by hand will also count as a quick session.
 - Sessions with no workspace claim and a path outside the automatic root land in an "Ungrouped" group at the bottom of Workspaces, so nothing is lost.
-- This plugin **shadows** (overrides) the official sidebar browser. Disabling the plugin instantly restores the official one.
 - Relative time granularity: "just now" under 1 min, N min under 1 h, N h under 24 h, N d under 30 d, then a date.
 
-## How it works (short version)
+## Compatibility
 
-DSH enforces two hard constraints, which make "no folder on disk before sending" and "can chat right away in a new session" mutually exclusive:
-
-1. A session must exist when "New session" is clicked — otherwise the composer is inert.
-2. A session must belong to a registered workspace — and workspace membership is derived by checking whether the session `cwd` is a **real directory**.
-
-So this plugin **creates and registers the directory at session-creation time** (not on send). The restart/index races this introduces are covered by a one-shot startup self-heal plus blank-session restore.
-
-Deeper internals, pitfalls and test methodology: [docs/INTERNALS.md](docs/INTERNALS.md).
+- **DSH Desktop 0.2.2-rc.5** (alignment baseline; the 0.2.1 series is untested)
+- **Windows** (`dsh-desktop` currently ships a win-x64 build)
 
 ## Development
 
-Test suites cover sidebar rendering, host filesystem behaviour, real React SSR rendering, archived/search/rename behaviour, and an **official contract check** (reads the installed `app.asar` and asserts the slots/fields/CSS specs this plugin depends on are still there — run it first after a DSH upgrade).
+See [docs/INTERNALS.md](docs/INTERNALS.md) for source layout and implementation notes. The repo ships a test suite; `check-official-contract.mjs` reads the installed `app.asar` and asserts that every slot / field / CSS spec this plugin depends on still exists — **run it first after a DSH upgrade**.
 
 ## License
 
