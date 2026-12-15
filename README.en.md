@@ -1,6 +1,6 @@
 # dsh-auto-workspace
 
-![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.2.2--rc.5-4D6BFE?labelColor=1b1b1c)
+![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.2-4D6BFE?labelColor=1b1b1c)
 ![License](https://img.shields.io/badge/license-MIT-3fb950?labelColor=1b1b1c)
 English | [中文](README.md)
 
@@ -49,7 +49,10 @@ It also reorganizes the sidebar into four sections, so "what am I working on" an
 - **Four-section sidebar** — Recent / Pinned / Quick sessions / Workspaces, each collapsible with "Show more"
 - **Pinning** — a dedicated section plus an inline pin marker; disappears entirely when empty
 - **Search** — the magnifier in the footer expands into a full-width search box; matches titles, paths and full text
-- **Session menu** — pin / open workspace / rename / fork / copy session ID / archive
+- **Session menu** — pin / open workspace / rename / mark read·unread / fork / copy Session ID / archive session
+- **Read / unread** — an unread session shows a status dot; the menu offers "Mark as read" / "Mark as unread"; a failed run gets its own status
+- **Archive all sessions** — archive every session in a workspace from the workspace menu
+- **Workspace search** — the Hero workspace picker has a search box (when there is more than one workspace)
 - **Double-click to rename** — inline rename on the session title, same as official
 - **Open workspace** — reveals the directory in the system file manager
 - **Survives restarts** — restarting inside a blank session brings it back; a one-shot self-heal re-attaches members dropped by an index race
@@ -60,7 +63,7 @@ It also reorganizes the sidebar into four sections, so "what am I working on" an
 **No Git, no npm account needed.** Paste this into PowerShell:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.0.0/dsh-auto-workspace-1.0.0.tgz
+dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.1.0/dsh-auto-workspace-1.1.0.tgz
 ```
 
 Then **fully quit and restart DSH** — the plugin shows up under "Installed" in the plugin page.
@@ -89,6 +92,9 @@ Or disable/uninstall it from the plugin page. The official sidebar returns immed
 | Start an isolated workspace | Click "New session" — the timestamp folder is created for you |
 | Bookmark a session | "···" on a session row → Pin |
 | Find a session's files | "···" → Open workspace |
+| Mark read / unread | "···" on a session row → Mark as read / Mark as unread |
+| Archive a whole workspace | "···" on a workspace row → Archive all sessions |
+| Switch workspace (Hero picker) | Type in the "Search workspaces" box |
 | Search history | 🔍 in the footer |
 | See archived sessions | 📦 in the footer |
 | Rename | Double-click the session title |
@@ -101,7 +107,7 @@ Or disable/uninstall it from the plugin page. The official sidebar returns immed
 
 ## Compatibility
 
-- **DSH Desktop 0.2.2-rc.5** (alignment baseline; the 0.2.1 series is untested)
+- **DSH Desktop 0.3.0-rc.2** (alignment baseline)
 - **Windows** (`dsh-desktop` currently ships a win-x64 build)
 
 ## Development

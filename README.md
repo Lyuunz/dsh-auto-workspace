@@ -1,6 +1,6 @@
 # dsh-auto-workspace
 
-![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.2.2--rc.5-4D6BFE?labelColor=1b1b1c)
+![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.2-4D6BFE?labelColor=1b1b1c)
 ![License](https://img.shields.io/badge/license-MIT-3fb950?labelColor=1b1b1c)
 [English](README.en.md) | 中文
 
@@ -49,7 +49,10 @@ DSH 里「新会话」的 `cwd` 是固定的。所有零散对话都落在同一
 - **四段式侧栏** —— 近期 / 置顶 / 快速会话 / 工作区，各自有折叠与「查看更多」
 - **置顶** —— 独立分区 + 行内图钉标记，没有置顶时不占地方
 - **搜索** —— 底部放大镜展开成整行搜索框，标题、目录、全文都能搜
-- **会话菜单** —— 置顶 / 打开工作区 / 重命名 / 分叉 / 复制会话 ID / 归档
+- **会话菜单** —— 置顶 / 打开工作区 / 重命名 / 标为已读·未读 / 分叉 / 复制 Session ID / 归档会话
+- **已读 / 未读** —— 未读会话行首显示状态点，菜单可「标为已读 / 标为未读」；运行出错另有状态
+- **归档所有会话** —— 工作区菜单一键归档该工作区所有会话
+- **搜索工作区** —— Hero 的工作区选择器带搜索框（工作区多于 1 个时）
 - **双击重命名** —— 双击会话标题直接改，与官方一致
 - **打开工作区** —— 在资源管理器里定位到该目录
 - **重启不丢** —— 空白新会话里重启 DSH 会自动回来；启动时自愈补回被索引时序误删的成员
@@ -60,7 +63,7 @@ DSH 里「新会话」的 `cwd` 是固定的。所有零散对话都落在同一
 **不需要 Git，也不需要 npm 账号。** 复制这一条到 PowerShell：
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.0.0/dsh-auto-workspace-1.0.0.tgz
+dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.1.0/dsh-auto-workspace-1.1.0.tgz
 ```
 
 装完**完全退出并重启 DSH**，插件页的「已安装」里就能看到它。
@@ -89,6 +92,9 @@ dsh plugin --profile desktop remove dsh-auto-workspace
 | 开一个独立工作区 | 点「新会话」，时间戳目录自动建好 |
 | 给会话加书签 | 会话行右侧「···」→ 置顶 |
 | 找到某个会话的文件 | 「···」→ 打开工作区 |
+| 标为已读 / 未读 | 会话行「···」→ 标为已读 / 标为未读 |
+| 归档整个工作区 | 工作区行「···」→ 归档所有会话 |
+| 换工作区（Hero 选择器） | 顶部搜索框搜「搜索工作区」 |
 | 搜历史会话 | 底部 🔍 → 输入关键词 |
 | 看已归档的 | 底部 📦 |
 | 重命名 | 双击会话标题 |
@@ -101,7 +107,7 @@ dsh plugin --profile desktop remove dsh-auto-workspace
 
 ## 兼容性
 
-- **DSH 桌面端 0.2.2-rc.5**（对齐基线，更早的 0.2.1 系列未验证）
+- **DSH 桌面端 0.3.0-rc.2**（对齐基线）
 - **Windows**（`dsh-desktop` 当前为 win-x64）
 
 ## 开发

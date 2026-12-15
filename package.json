@@ -1,7 +1,7 @@
 {
   "name": "dsh-auto-workspace",
-  "version": "1.0.0",
-  "description": "DSH 桌面端插件：为每个新会话自动预留一个以时间命名的独立工作区文件夹，并把侧栏改成「近期 / 快速会话 / 工作区」三段式",
+  "version": "1.1.0",
+  "description": "DSH 桌面端插件：为每个新会话自动预留一个以时间命名的独立工作区文件夹，并把侧栏改成「近期 / 置顶 / 快速会话 / 工作区」四段式",
   "type": "module",
   "main": "lib/index.js",
   "icon": "./icon.svg",
@@ -58,5 +58,8 @@
   "author": "Lyuunz",
   "publishConfig": {
     "access": "public"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
   }
 }
