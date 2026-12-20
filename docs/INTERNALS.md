@@ -65,18 +65,20 @@ DSH 有两个硬约束，决定了「发送前磁盘上没有目录」和「新�
 
 ## 与官方体验的对齐
 
-> 对齐基线：**DSH 0.2.2-rc.5**。
+> 对齐基线：**DSH 0.3.0-rc.4**。
 >
-> rc.2 → rc.5 实测：`ui-conversation` / `ui-layout` 零变化，宿主 `dsh-workspace` **字节级相同**；`ui-sidebar` 新增 `.newSessionRow` 包装与 `sidebar.session.action`（hoc）槽，`ui-workspace` 把 picker 重构成 `surfaceFlow` 并新增 `workspace.picker` 槽 —— 都不影响本插件。
+> rc.2 → rc.4 实测：`ui-workspace` / `ui-conversation` / `ui-layout` / `ui-primitives` / `ui-session-status` 内容零变化；`ui-sidebar` 只有内嵌 build 号变化（`0.3.0-rc.2-7196f87` → `0.3.0-rc.4-63fc956`）；`dsh-cordis-host-runner` 的 api-catalog 新增 appCast overlay / question timeout 等 API，不涉及本插件。
 >
-> rc.2 是一次大重构：外壳把侧栏改成**一个整体滚动区**（CSS 变量改名改值、`regionArea` 不再负外边距贴边、列表不再自建滚动），并给 `Menu` 换掉了定位 API（`getAnchorRect` → `anchorRef`）。
+> 0.3.0-rc.2 时期：client 模块导出改为 `/client` 子路径（`dsh-client-ui-primitives/client` 等）；官方 `ui-workspace` 新增已读/未读（`menu.markRead` / `menu.markUnread`）、归档所有会话（`menu.archiveAllSessions`）、工作区搜索（`picker.search`）。
+>
+> 0.2.2-rc.2 → rc.5：外壳把侧栏改成**一个整体滚动区**（CSS 变量改名改值、`regionArea` 不再负外边距贴边、列表不再自建滚动），并给 `Menu` 换掉了定位 API（`getAnchorRect` → `anchorRef`）。
 
 | 面 | 做法 |
 |---|---|
 | 侧栏 | 遮蔽官方 `sidebar.workspaces`（`priority: -1`，single 槽「小者渲染」；同优先级会直接抛错，不是覆盖）。**不按官方类名选择元素**（哈希每次发版都变），只用 `--dsh-sidebar-*` 变量与结构关系：0.2.2 的基准是 `inline-padding:8px` + `row-padding:12px` + `paint-inset:3px` + `label-gap:6px`，行内容靠 `padding-inline-start: calc(row-padding - paint-inset)` 落在 20px，与面板行图标列对齐 |
 | 近期分区 | 候选池 = 最近 **10** 条 ∪ 全部进行中，按最近更新倒序；默认铺 **5** 条，剩下的（最多 5 条）进「查看更多」—— 即 **5 + 5**。进行中的行永远露在预览外面 |
 | Hero 工作区选择器 | 遮蔽官方 `conversation.hero.workspace`（`priority: -2`），**过滤掉自动时间戳目录**，只留手动工作区 + 「添加工作区…」 |
-| 会话行菜单 | 置顶 / 打开工作区 / 重命名 / 分叉 / 复制会话 ID / 归档（归档在最下面；归档行显示「取消归档」且不给置顶；空白会话不给分叉） |
+| 会话行菜单 | 置顶 / 打开工作区 / 重命名 / 标为已读·未读 / 分叉 / 复制 Session ID / 归档会话（归档在最下面；归档行显示「取消归档」且不给置顶；空白会话不给分叉） |
 | 新会话拦截 | 只拦「不带 workspaceId 且不带草稿语义」的 `startSession`；第二参可带 `prompt` / `whenDraftExists`，这类调用**原样交回官方**，避免把用户内容吞掉 |
 | 重命名 | **双击会话标题**进入行内重命名（空白会话不给）。输入框的 `onKeyDown` 必须 `stopPropagation`，否则空格会被行级「空格=打开会话」吞掉 |
 | 置顶 | 独立分区（分区头 + 计数 + 会话行），行上有实心图钉标记；**没有置顶时整段不渲染**；置顶行不再重复出现在「近期」里 |

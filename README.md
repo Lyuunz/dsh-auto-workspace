@@ -1,6 +1,6 @@
 # dsh-auto-workspace
 
-![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.2-4D6BFE?labelColor=1b1b1c)
+![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.4-4D6BFE?labelColor=1b1b1c)
 ![License](https://img.shields.io/badge/license-MIT-3fb950?labelColor=1b1b1c)
 [English](README.en.md) | 中文
 
@@ -107,7 +107,7 @@ dsh plugin --profile desktop remove dsh-auto-workspace
 
 ## 兼容性
 
-- **DSH 桌面端 0.3.0-rc.2**（对齐基线）
+- **DSH 桌面端 0.3.0-rc.4**（对齐基线）
 - **Windows**（`dsh-desktop` 当前为 win-x64）
 
 ## 开发

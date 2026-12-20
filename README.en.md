@@ -1,6 +1,6 @@
 # dsh-auto-workspace
 
-![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.2-4D6BFE?labelColor=1b1b1c)
+![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.4-4D6BFE?labelColor=1b1b1c)
 ![License](https://img.shields.io/badge/license-MIT-3fb950?labelColor=1b1b1c)
 English | [中文](README.md)
 
@@ -107,7 +107,7 @@ Or disable/uninstall it from the plugin page. The official sidebar returns immed
 
 ## Compatibility
 
-- **DSH Desktop 0.3.0-rc.2** (alignment baseline)
+- **DSH Desktop 0.3.0-rc.4** (alignment baseline)
 - **Windows** (`dsh-desktop` currently ships a win-x64 build)
 
 ## Development
