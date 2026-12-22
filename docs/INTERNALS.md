@@ -71,6 +71,8 @@ DSH 有两个硬约束，决定了「发送前磁盘上没有目录」和「新�
 >
 > 0.3.0-rc.2 时期：client 模块导出改为 `/client` 子路径（`dsh-client-ui-primitives/client` 等）；官方 `ui-workspace` 新增已读/未读（`menu.markRead` / `menu.markUnread`）、归档所有会话（`menu.archiveAllSessions`）、工作区搜索（`picker.search`）。
 >
+> 0.3.0 的 `WorkspaceRegistry.indexHeader` 变成 private 两参 `(header, cwd)`（cwd: SessionCwd）——不要调它：只传 header 会抛 `Cannot read properties of undefined (reading 'status')`，导致新建会话不自动建工作区。`attachSession` 自己 `readSessionHeader` + `rememberSessionPath`；对已在 record 里的 id 要先 `detachSession` 再 attach 才能把失效索引修回来。
+>
 > 0.2.2-rc.2 → rc.5：外壳把侧栏改成**一个整体滚动区**（CSS 变量改名改值、`regionArea` 不再负外边距贴边、列表不再自建滚动），并给 `Menu` 换掉了定位 API（`getAnchorRect` → `anchorRef`）。
 
 | 面 | 做法 |
