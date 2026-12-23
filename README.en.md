@@ -63,7 +63,7 @@ It also reorganizes the sidebar into four sections, so "what am I working on" an
 **No Git, no npm account needed.** Paste this into PowerShell:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.1.3/dsh-auto-workspace-1.1.3.tgz
+dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.1.4/dsh-auto-workspace-1.1.4.tgz
 ```
 
 Then **fully quit and restart DSH** — the plugin shows up under "Installed" in the plugin page.
