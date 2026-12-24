@@ -46,6 +46,7 @@ It also reorganizes the sidebar into four sections, so "what am I working on" an
 ## Features
 
 - **Automatic timestamped workspace** — created and registered on session creation, Hero is immediately usable
+- **Blank new-session cleanup** — switch away from a fresh session without typing a draft: its workspace registration is removed and the blank session is truly deleted (not archived)
 - **Four-section sidebar** — Recent / Pinned / Quick sessions / Workspaces, each collapsible with "Show more"
 - **Pinning** — a dedicated section plus an inline pin marker; disappears entirely when empty
 - **Search** — the magnifier in the footer expands into a full-width search box; matches titles, paths and full text
@@ -103,6 +104,7 @@ Or disable/uninstall it from the plugin page. The official sidebar returns immed
 
 - "Automatic workspace" is decided by **path prefix** (`<DSH data dir>\workspaces\`). A workspace you add into that directory by hand will also count as a quick session.
 - Sessions with no workspace claim and a path outside the automatic root land in an "Ungrouped" group at the bottom of Workspaces, so nothing is lost.
+- Switch-away cleanup is a **true delete**: the blank session's record and log are removed for good (never archived); a session with a composer draft is kept.
 - Relative time granularity: "just now" under 1 min, N min under 1 h, N h under 24 h, N d under 30 d, then a date.
 
 ## Compatibility

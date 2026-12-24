@@ -65,7 +65,11 @@ DSH 有两个硬约束，决定了「发送前磁盘上没有目录」和「新�
 
 ## 与官方体验的对齐
 
-> **0.4.1 语义修正：** 「新会话」点击时不再按点击时间起名，也不复用旧空白会话，而是建的 `pending-*` 占位目录；`agent/pre-step` waterfall（首条消息、首轮请求前）调用 `namePendingTaskWorkspace`：目录改名 `folderStamp(now)` → `environments.setResources(defaultEnvironmentId,[{kind:'dir',path}])` → `workspace.setTitle` → `workingDirectory.set(agent,path)`。已命名检测：`resolveBySession` 的 `environments.mainDirectory(id) !== header.cwd`。
+### 切走清理（真删）
+
+`AutoWorkspaceSidebar` 在 `mainSessionId` 变化时检查 `freshTaskTracker.current`：previous === 候选、现在换了会话、`row.blank === true`、`hasComposerDraft(sessionId) === false` → `actions.deleteWorkspace(workspaceId)`，然后客户端 `requestDeleteSession(sessionId)` 调 host 的 `POST /api/dsh-auto-workspace/delete-session`（exact / auth required / owner-only）。host 校验 `isAutoPath(session.cwd)` 后：`sessionPersistence.reserveDeletion(sessionId)` → 若报 SessionAlreadyOwnedError（活跃写句柄）就 `session.data.close()` 再重试 → `reservation.delete()` → `ctx.emit('api-session/removed', sessionId)`。DSH 官方 UI 没有删除会话（只归档）；这是 JSONL 持久化后端自带的 `reserveDeletion` 接口，删的是会话目录（改名 `<id>~deleting-<token>` 后删除），不是归档。
+
+> **当前语义（回退后）：** 点「新会话」立刻按点击时间创建 `YYYY-MM-DD_HH-mm-ss` 工作区（与先前版本一致），不做 pending 占位，也不复用旧空白会话。若用户随即切到别的会话且输入框没有草稿（读 ui-conversation 的 localStorage `dsh.conversation.<id>` draft），`freshTaskTracker` 记的空白新会话会被清理：`workspaces.delete(workspaceId)` 删工作区登记；`POST /api/dsh-auto-workspace/delete-session` → 宿主 `sessionPersistence.reserveDeletion(id).delete()` 真删该会话（先 `session.data.close()` 释放活跃写句柄，否则报 `already owned by an active write handle`）；再 `ctx.emit('api-session/removed', id)` 更新会话列表。**不走归档**。
 
 > 对齐基线：**DSH 0.4.0-alpha.1**。
 >
