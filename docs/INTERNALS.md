@@ -65,7 +65,9 @@ DSH 有两个硬约束，决定了「发送前磁盘上没有目录」和「新�
 
 ## 与官方体验的对齐
 
-> 对齐基线：**DSH 0.3.0-rc.4**。
+> 对齐基线：**DSH 0.4.0-alpha.1**。
+>
+> 0.4.0-alpha.1：`workspace` 存储域升 v3——`Workspace.path` / `status()` 移除，改为 `defaultEnvironmentId` + `environments`（`workspaceRegistry.environments.mainDirectory(id)` 读主目录；`WorkspaceView.path` 仍在，= 默认环境主目录）。成员归属不再看会话目录（`sessionIds` 只按 header 是否已索引过滤）。Cordis 关联服务键改冒号：`uiSession:sessionStatus`、`remote:desktopFiles`（属性访问不变）。新增 `workspace.dialogs.directoryFlow` 等 UI slot；`workspace.rename` → `workspace.edit`。本插件已改用冒号键；host 绑定沿用 `resolveByPath` / `create` / `attachSession`（0.4 语义兼容）。
 >
 > rc.2 → rc.4 实测：`ui-workspace` / `ui-conversation` / `ui-layout` / `ui-primitives` / `ui-session-status` 内容零变化；`ui-sidebar` 只有内嵌 build 号变化（`0.3.0-rc.2-7196f87` → `0.3.0-rc.4-63fc956`）；`dsh-cordis-host-runner` 的 api-catalog 新增 appCast overlay / question timeout 等 API，不涉及本插件。
 >

@@ -1,6 +1,6 @@
 # dsh-auto-workspace
 
-![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.4-4D6BFE?labelColor=1b1b1c)
+![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.4.0--alpha.1-4D6BFE?labelColor=1b1b1c)
 ![License](https://img.shields.io/badge/license-MIT-3fb950?labelColor=1b1b1c)
 [English](README.en.md) | 中文
 
@@ -63,7 +63,7 @@ DSH 里「新会话」的 `cwd` 是固定的。所有零散对话都落在同一
 **不需要 Git，也不需要 npm 账号。** 复制这一条到 PowerShell：
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.1.4/dsh-auto-workspace-1.1.4.tgz
+dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.2.0/dsh-auto-workspace-1.2.0.tgz
 ```
 
 装完**完全退出并重启 DSH**，插件页的「已安装」里就能看到它。
@@ -107,7 +107,7 @@ dsh plugin --profile desktop remove dsh-auto-workspace
 
 ## 兼容性
 
-- **DSH 桌面端 0.3.0-rc.4**（对齐基线）
+- **DSH 桌面端 0.4.0-alpha.1**（对齐基线）
 - **Windows**（`dsh-desktop` 当前为 win-x64）
 
 ## 开发

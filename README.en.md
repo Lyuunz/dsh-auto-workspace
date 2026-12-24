@@ -1,6 +1,6 @@
 # dsh-auto-workspace
 
-![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.3.0--rc.4-4D6BFE?labelColor=1b1b1c)
+![DSH](https://img.shields.io/badge/DSH-%E2%89%A5%200.4.0--alpha.1-4D6BFE?labelColor=1b1b1c)
 ![License](https://img.shields.io/badge/license-MIT-3fb950?labelColor=1b1b1c)
 English | [中文](README.md)
 
@@ -63,7 +63,7 @@ It also reorganizes the sidebar into four sections, so "what am I working on" an
 **No Git, no npm account needed.** Paste this into PowerShell:
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.1.4/dsh-auto-workspace-1.1.4.tgz
+dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.2.0/dsh-auto-workspace-1.2.0.tgz
 ```
 
 Then **fully quit and restart DSH** — the plugin shows up under "Installed" in the plugin page.
@@ -107,7 +107,7 @@ Or disable/uninstall it from the plugin page. The official sidebar returns immed
 
 ## Compatibility
 
-- **DSH Desktop 0.3.0-rc.4** (alignment baseline)
+- **DSH Desktop 0.4.0-alpha.1** (alignment baseline)
 - **Windows** (`dsh-desktop` currently ships a win-x64 build)
 
 ## Development
