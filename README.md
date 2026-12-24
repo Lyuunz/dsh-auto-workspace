@@ -63,7 +63,7 @@ DSH 里「新会话」的 `cwd` 是固定的。所有零散对话都落在同一
 **不需要 Git，也不需要 npm 账号。** 复制这一条到 PowerShell：
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.2.0/dsh-auto-workspace-1.2.0.tgz
+dsh plugin --profile desktop add https://github.com/Lyuunz/dsh-auto-workspace/releases/download/v1.2.1/dsh-auto-workspace-1.2.1.tgz
 ```
 
 装完**完全退出并重启 DSH**，插件页的「已安装」里就能看到它。
