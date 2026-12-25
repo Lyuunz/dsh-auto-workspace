@@ -46,6 +46,7 @@ It also reorganizes the sidebar into four sections, so "what am I working on" an
 ## Features
 
 - **Automatic timestamped workspace** — created and registered on session creation, Hero is immediately usable
+- **Drafts survive** — New session first returns to a reusable blank quick session; switching away and back keeps your unsent draft
 - **Blank new-session cleanup** — switch away from a fresh session without typing a draft: its workspace registration is removed and the blank session is truly deleted (not archived)
 - **Four-section sidebar** — Recent / Pinned / Quick sessions / Workspaces, each collapsible with "Show more"
 - **Pinning** — a dedicated section plus an inline pin marker; disappears entirely when empty
